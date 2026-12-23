@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10111a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Impostor">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Jogo do Impostor</title>
+<style>
+:root{color-scheme:dark;--bg:#10111a;--panel:#1a1c29;--panel2:#222536;--text:#f5f6ff;--muted:#a4a8bd;--accent:#9b7bff;--accent2:#6c4de6;--green:#43d6a0;--red:#ff637d;--line:#303349}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{min-height:100svh;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);display:flex;justify-content:center}.app{width:100%;max-width:520px;padding:22px 0 30px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.brand{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}.round{font-size:12px;color:var(--muted);background:var(--panel);padding:8px 11px;border-radius:30px}.screen{display:none}.screen.active{display:block}.hero{text-align:center;margin:12px 0 26px}.logo{font-size:54px;margin-bottom:8px}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.hero h1{font-size:34px;line-height:1.05;margin:8px 0}.hero p{color:var(--muted);margin:10px 0 0;line-height:1.5}.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0}.field{margin:18px 0}.field label{display:flex;justify-content:space-between;gap:12px;font-weight:700;margin-bottom:10px}.hint{font-size:12px;color:var(--muted);font-weight:500}.stepper{display:flex;align-items:center;gap:14px}.stepper button{width:48px;height:46px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);color:white;font-size:24px}.stepper strong{font-size:24px;min-width:30px;text-align:center}.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.chip{padding:12px 6px;border:1px solid var(--line);border-radius:13px;background:var(--panel2);color:var(--muted);font-weight:700}.chip.selected{background:#33275f;border-color:var(--accent);color:#fff}.input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:15px;color:white;font:inherit;font-size:16px;outline:none}.input:focus{border-color:var(--accent)}.btn{width:100%;border:0;border-radius:15px;padding:16px 18px;font-size:16px;font-weight:800;color:white;background:linear-gradient(135deg,var(--accent),var(--accent2));margin-top:10px;min-height:54px}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}.btn.danger{background:#542638;border:1px solid #84354c}.btn:disabled{opacity:.4}.notice{font-size:12px;color:var(--muted);line-height:1.5;text-align:center;margin-top:14px}.player{text-align:center;padding:24px 10px}.player .big{font-size:25px;font-weight:900;margin:8px 0}.secret{min-height:170px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--panel2);border:1px dashed #555a7a;border-radius:20px;padding:20px;margin:20px 0}.secret-word{font-size:clamp(28px,8vw,42px);font-weight:900;line-height:1.1;word-break:break-word}.secret small{color:var(--muted);margin-top:12px}.role-impostor{color:var(--red);font-size:28px;font-weight:1000}.role-innocent{color:var(--green);font-weight:900}.hold{touch-action: manipulation;user-select:none;-webkit-user-select:none}.timer{font-size:56px;font-weight:900;letter-spacing:.04em;text-align:center;margin:12px 0}.timer-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.starter{font-size:22px;font-weight:900;text-align:center;margin:12px 0}.vote-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.vote{padding:15px 8px;border:1px solid var(--line);background:var(--panel2);border-radius:14px;color:white;font-weight:800}.vote.selected{border-color:var(--accent);background:#33275f}.result{text-align:center;padding:20px 5px}.result .emoji{font-size:52px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}.divider{height:1px;background:var(--line);margin:18px 0}.footer{text-align:center;color:#73788f;font-size:11px;margin-top:22px}
+</style>
+</head>
+<body>
+<main class="app">
+ <div class="top"><div class="brand">✦ Jogo do Impostor</div><div class="round" id="roundLabel">Nova partida</div></div>
+ <section class="screen active" id="setup">
+  <div class="hero"><div class="logo">🕵️</div><div class="eyebrow">Quem está blefando?</div><h1>Jogo do<br>Impostor</h1><p>Descubra quem não sabe a palavra secreta.</p></div>
+  <div class="card">
+   <div class="field"><label>Jogadores <span class="hint">mínimo 3 · máximo 12</span></label><div class="stepper"><button type="button" onclick="changePlayers(-1)">−</button><strong id="playersValue">6</strong><button type="button" onclick="changePlayers(1)">+</button></div></div>
+   <div class="field"><label>Quantidade de impostores</label><div class="stepper"><button type="button" onclick="changeImpostors(-1)">−</button><strong id="impostorsValue">1</strong><button type="button" onclick="changeImpostors(1)">+</button></div><div class="hint" style="margin-top:8px">Sempre deve haver pelo menos um inocente.</div></div>
+   <div class="divider"></div>
+   <div class="field"><label>Categoria</label><div class="chips" id="categories"></div></div>
+   <div class="field" id="customField" style="display:none"><label>Palavra personalizada</label><input class="input" id="customWord" maxlength="40" placeholder="Digite a palavra secreta"></div>
+   <button class="btn" onclick="startGame()">Começar partida <span>→</span></button>
+  </div>
+  <p class="notice">Passe o iPhone de mão em mão. Cada pessoa deve olhar apenas sua própria tela.</p>
+ </section>
+ <section class="screen" id="reveal">
+  <div class="hero"><div class="eyebrow">Revelação secreta</div><h1>É sua vez!</h1><p>Confira se ninguém está olhando para sua tela.</p></div>
+  <div class="card player"><div class="small">ENTREGUE O CELULAR PARA</div><div class="big" id="playerName">Jogador 1</div><div id="secretArea" class="secret"><div class="muted">Toque e segure para revelar</div><small>Solte para esconder novamente</small></div><button class="btn hold" id="revealButton">Segure para ver seu papel</button><button class="btn secondary" id="nextPlayer" onclick="nextReveal()" disabled>Esconder e passar para o próximo</button></div>
+  <p class="notice">Dica: não diga sua palavra em voz alta. Depois de conferir, esconda a tela antes de passar o aparelho.</p>
+ </section>
+ <section class="screen" id="discussion">
+  <div class="hero"><div class="eyebrow">Todos prontos?</div><h1>Hora de jogar!</h1><p>Deem pistas curtas, uma pessoa por vez. Não entreguem a palavra.</p></div>
+  <div class="card"><div class="small" style="text-align:center">QUEM COMEÇA?</div><div class="starter" id="starterName">Jogador 3</div><div class="divider"></div><div class="small" style="text-align:center">TEMPO DE DISCUSSÃO</div><div class="timer" id="timer">02:00</div><div class="timer-controls"><button class="btn" onclick="toggleTimer()" id="timerToggle">Iniciar</button><button class="btn secondary" onclick="resetTimer()">Reiniciar</button></div><div class="field"><label>Duração <span class="hint">minutos</span></label><div class="stepper" style="justify-content:center"><button onclick="changeMinutes(-1)">−</button><strong id="minutesValue">2</strong><button onclick="changeMinutes(1)">+</button></div></div></div>
+  <button class="btn" onclick="showVoting()">Ir para votação →</button><button class="btn ghost" onclick="revealAll()">Revelar papéis agora</button>
+ </section>
+ <section class="screen" id="voting">
+  <div class="hero"><div class="eyebrow">Decisão final</div><h1>Quem é o impostor?</h1><p>Conversem e escolham quem vocês acham que está blefando.</p></div>
+  <div class="card"><div class="vote-grid" id="voteGrid"></div><button class="btn" id="confirmVote" onclick="confirmVoting()" disabled>Confirmar voto</button><p class="notice">Este voto representa a decisão do grupo. Escolham juntos antes de revelar.</p></div>
+ </section>
+ <section class="screen" id="result">
+  <div class="hero"><div class="eyebrow">Fim da rodada</div><h1>Resultado</h1></div>
+  <div class="card result" id="resultContent"></div>
+  <button class="btn" onclick="playAgain()">Jogar novamente ↻</button><button class="btn secondary" onclick="goSetup()">Mudar configurações</button>
+ </section>
+ <div class="footer">Feito para jogar offline no mesmo iPhone ✦</div>
+</main>
+<script>
+const WORDS={
+ 'Comidas':['Feijoada','Pizza','Sushi','Churrasco','Brigadeiro','Coxinha','Pastel','Lasanha','Pamonha','Açaí','Hambúrguer','Pipoca','Tacos','Panqueca','Strogonoff','Paçoca'],
+ 'Animais':['Capivara','Leão','Pinguim','Girafa','Golfinho','Cobra','Cachorro','Gato','Tubarão','Coruja','Elefante','Raposa','Tartaruga','Macaco','Canguru'],
+ 'Filmes':['Titanic','Shrek','Avatar','Toy Story','Jurassic Park','Matrix','Procurando Nemo','Harry Potter','Barbie','O Rei Leão','Vingadores','Frozen'],
+ 'Lugares':['Praia','Escola','Aeroporto','Hospital','Fazenda','Shopping','Cinema','Floresta','Estádio','Restaurante','Biblioteca','Parque'],
+ 'Objetos':['Guarda-chuva','Controle remoto','Escova de dentes','Óculos','Mochila','Chave','Ventilador','Fone de ouvido','Relógio','Panela','Lanterna','Bicicleta'],
+ 'Esportes':['Futebol','Vôlei','Basquete','Tênis','Natação','Surfe','Boxe','Skate','Ciclismo','Handebol','Atletismo','Judô'],
+ 'Jogos':['Minecraft','Free Fire','Valorant','Counter-Strike','GTA','Fortnite','Roblox','The Sims','Among Us','FIFA','League of Legends','Pokémon'],
+ 'Séries':['Stranger Things','The Office','Round 6','Breaking Bad','Friends','Wandinha','La Casa de Papel','The Boys','The Last of Us'],
+ 'Gírias':['Meteu essa','Cringe','Tankar','Flopar','Ranço','Biscoitar','Amassou','Pprt','De milhões','Farmar aura']
+};
+let players=6, impostors=1, category='Comidas', custom='', roles=[], word='', order=[], revealIndex=0, selectedVote=null, minutes=2, secondsLeft=120, timerId=null, timerRunning=false, round=1;
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo(0,0)}
+function renderCategories(){const names=[...Object.keys(WORDS),'Personalizada'];$('categories').innerHTML=names.map(n=>`<button class="chip ${category===n?'selected':''}" onclick="chooseCategory('${n}')">${n}</button>`).join('')}
+function chooseCategory(n){category=n;$('customField').style.display=n==='Personalizada'?'block':'none';renderCategories()}
+function changePlayers(d){players=Math.max(3,Math.min(12,players+d));impostors=Math.min(impostors,players-1);$('playersValue').textContent=players;$('impostorsValue').textContent=impostors}
+function changeImpostors(d){impostors=Math.max(1,Math.min(3,players-1,impostors+d));$('impostorsValue').textContent=impostors}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startGame(){custom=$('customWord').value.trim();if(category==='Personalizada'&&!custom){alert('Digite uma palavra personalizada.');return}word=category==='Personalizada'?custom:WORDS[category][Math.floor(Math.random()*WORDS[category].length)];roles=Array(players).fill('inocente');shuffle(Array.from({length:players},(_,i)=>i)).slice(0,impostors).forEach(i=>roles[i]='impostor');order=Array.from({length:players},(_,i)=>i);revealIndex=0;round++;$('roundLabel').textContent='Rodada '+round;showReveal()}
+function showReveal(){ $('playerName').textContent='Jogador '+(order[revealIndex]+1);$('secretArea').innerHTML='<div class="muted">Toque e segure para revelar</div><small>Solte para esconder novamente</small>';$('revealButton').textContent='Segure para ver seu papel';$('nextPlayer').disabled=true;show('reveal') }
+function reveal(){const role=roles[order[revealIndex]];if(role==='impostor'){$('secretArea').innerHTML='<div class="role-impostor">VOCÊ É O IMPOSTOR</div><small>Blefe com confiança. Ouça as pistas e tente descobrir a palavra secreta.</small>'}else{$('secretArea').innerHTML=`<div class="role-innocent">VOCÊ É INOCENTE</div><div class="secret-word">${escapeHtml(word)}</div><small>Dê uma pista sem revelar a palavra.</small>`}$('revealButton').textContent='Papel revelado';$('nextPlayer').disabled=false}
+function hideSecret(){$('secretArea').innerHTML='<div class="muted">Papel escondido</div><small>Solte para manter em segredo</small>';$('revealButton').textContent='Segure para ver seu papel'}
+const rb=$('revealButton');rb.addEventListener('pointerdown',e=>{e.preventDefault();reveal()});['pointerup','pointerleave','pointercancel'].forEach(ev=>rb.addEventListener(ev,hideSecret));rb.addEventListener('contextmenu',e=>e.preventDefault());
+function nextReveal(){revealIndex++;if(revealIndex<players)showReveal();else beginDiscussion()}
+function beginDiscussion(){let starter=Math.floor(Math.random()*players)+1;$('starterName').textContent='Jogador '+starter;minutes=2;$('minutesValue').textContent=minutes;resetTimer();show('discussion')}
+function changeMinutes(d){minutes=Math.max(1,Math.min(10,minutes+d));$('minutesValue').textContent=minutes;resetTimer()}
+function formatTime(){let m=Math.floor(secondsLeft/60),s=secondsLeft%60;$('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function toggleTimer(){if(timerRunning){clearInterval(timerId);timerRunning=false;$('timerToggle').textContent='Continuar'}else{if(secondsLeft<=0)secondsLeft=minutes*60;timerRunning=true;$('timerToggle').textContent='Pausar';timerId=setInterval(()=>{secondsLeft--;formatTime();if(secondsLeft<=0){clearInterval(timerId);timerRunning=false;$('timerToggle').textContent='Iniciar';if(navigator.vibrate)navigator.vibrate([250,100,250])}},1000)}}
+function resetTimer(){clearInterval(timerId);timerRunning=false;secondsLeft=minutes*60;formatTime();$('timerToggle').textContent='Iniciar'}
+function showVoting(){resetTimer();selectedVote=null;$('voteGrid').innerHTML=Array.from({length:players},(_,i)=>`<button class="vote" onclick="selectVote(${i})" id="vote${i}">Jogador ${i+1}</button>`).join('');$('confirmVote').disabled=true;show('voting')}
+function selectVote(i){selectedVote=i;document.querySelectorAll('.vote').forEach((b,j)=>b.classList.toggle('selected',i===j));$('confirmVote').disabled=false}
+function confirmVoting(){if(selectedVote===null)return;const correct=roles[selectedVote]==='impostor';const impostorNames=roles.map((r,i)=>r==='impostor'?'Jogador '+(i+1):null).filter(Boolean);$('resultContent').innerHTML=`<div class="emoji">${correct?'🎉':'🫣'}</div><h2>${correct?'Inocentes venceram!':'Impostor venceu!'}</h2><p>${correct?'O grupo acertou!':'O grupo não identificou corretamente um impostor.'}</p><div class="divider"></div><p><b>Votaram em:</b> Jogador ${selectedVote+1}</p><p><b>${impostorNames.length>1?'Impostores':'Impostor'}:</b> ${impostorNames.join(', ')}</p><p><b>Palavra secreta:</b> ${escapeHtml(word)}</p>`;show('result')}
+function revealAll(){$('resultContent').innerHTML=`<div class="emoji">🃏</div><h2>Papéis revelados</h2><p><b>Palavra secreta:</b> ${escapeHtml(word)}</p><p><b>Impostores:</b> ${roles.map((r,i)=>r==='impostor'?'Jogador '+(i+1):null).filter(Boolean).join(', ')}</p>`;show('result')}
+function playAgain(){startGame()}
+function goSetup(){resetTimer();show('setup')}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+renderCategories();
+// Em hospedagem HTTPS, registra o cache offline do PWA. O arquivo HTML sozinho continua funcionando sem isso.
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
+</script>
+</body>
+</html>

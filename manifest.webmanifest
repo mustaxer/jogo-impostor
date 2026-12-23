@@ -1,0 +1,12 @@
+{
+  "name": "Jogo do Impostor",
+  "short_name": "Impostor",
+  "description": "Jogo de dedução de palavras para jogar em grupo no mesmo iPhone.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10111a",
+  "theme_color": "#10111a",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
